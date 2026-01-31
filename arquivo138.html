@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Página Assustadora</title>
+<style>
+  body {
+    margin: 0;
+    background-color: black;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    overflow: hidden;
+  }
+  .container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+  }
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+  }
+  .visible {
+    display: block;
+  }
+  .buttons {
+    position: absolute;
+    bottom: 50px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+  }
+  button {
+    padding: 15px 30px;
+    font-size: 18px;
+    cursor: pointer;
+    border: none;
+    border-radius: 10px;
+    background-color: red;
+    color: white;
+    transition: transform 0.2s;
+  }
+  button:hover {
+    transform: scale(1.1);
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <img id="img1" src="https://i.postimg.cc/d0cknyQK/Screenshot-1.png" class="visible">
+  <img id="img2" src="https://i.postimg.cc/br5dnGFc/Screenshot-2.png">
+  <img id="img3" src="https://i.postimg.cc/3NqWGybw/Screenshot-3.png">
+  
+  <div class="buttons">
+    <button onclick="nextImage()">Continuar</button>
+    <button onclick="exitPage()">Sair</button>
+  </div>
+</div>
+
+<script>
+  let current = 1;
+
+  function nextImage() {
+    if (current < 3) {
+      document.getElementById(`img${current}`).classList.remove('visible');
+      current++;
+      document.getElementById(`img${current}`).classList.add('visible');
+    } else {
+      alert("Fim das imagens assustadoras!");
+    }
+  }
+
+  function exitPage() {
+    document.body.innerHTML = "<h1>Você saiu da página!</h1>";
+  }
+</script>
+
+</body>
+</html>
